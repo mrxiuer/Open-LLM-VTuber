@@ -25,7 +25,11 @@ system_config:
     # 用来增强LLM输出可发音文本的提示词
     # speakable_prompt: 'speakable_prompt'
     # 额外指导 LLM 如何使用工具的提示词
-    # tool_guidance_prompt: 'tool_guidance_prompt' 
+    # tool_guidance_prompt: 'tool_guidance_prompt'
+    # 文件操作指导 - 告诉 AI 如何安全地使用文件操作工具
+    file_operation_guidance: 'file_operation_guidance'
+    # 网页操作指导 - 告诉 AI 如何使用搜索和浏览工具
+    web_operation_guidance: 'web_operation_guidance' 
 
 # 默认角色的配置
 character_config:
@@ -68,6 +72,10 @@ character_config:
         # 'Plus' 意味着它包含了通过 OpenAI API 调用工具的能力。
         use_mcpp: False
         mcp_enabled_servers: ["time", "ddg-search"] # 启用的 MCP 服务器
+        # 文件操作配置
+        file_operations_unrestricted: true
+        # 输出文件夹路径 (相对于工作目录)
+        file_operations_output_folder: "output"
 
       hume_ai_agent:
         api_key: ''

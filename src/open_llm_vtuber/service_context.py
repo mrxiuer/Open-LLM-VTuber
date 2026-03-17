@@ -92,10 +92,17 @@ class ServiceContext:
 
     # ==== Initializers
 
-    async def _init_mcp_components(self, use_mcpp, enabled_servers):
+    async def _init_mcp_components(
+        self,
+        use_mcpp,
+        enabled_servers,
+        file_operations_unrestricted: bool = False,
+        file_operations_output_folder: str = "output",
+    ):
         """Initializes MCP components based on configuration, dynamically fetching tool info."""
         logger.debug(
-            f"Initializing MCP components: use_mcpp={use_mcpp}, enabled_servers={enabled_servers}"
+            f"Initializing MCP components: use_mcpp={use_mcpp}, enabled_servers={enabled_servers}, "
+            f"file_ops_unrestricted={file_operations_unrestricted}, file_ops_output={file_operations_output_folder}"
         )
 
         # Reset MCP components first
@@ -111,7 +118,19 @@ class ServiceContext:
             self.mcp_server_registery = ServerRegistry()
             logger.info("ServerRegistry initialized or referenced.")
 
-            # 2. Use ToolAdapter to get the MCP prompt and tools
+            # 2. Update file-operations server env if configured
+            if "file-operations" in enabled_servers:
+                working_dir = os.getcwd()
+                self.mcp_server_registery.update_server_env(
+                    "file-operations",
+                    {
+                        "ALLOWED_WORKING_DIR": working_dir,
+                        "ALLOW_ALL_DIRECTORIES": str(file_operations_unrestricted).lower(),
+                        "OUTPUT_FOLDER": os.path.join(working_dir, file_operations_output_folder),
+                    },
+                )
+
+            # 3. Use ToolAdapter to get the MCP prompt and tools
             if not self.tool_adapter:
                 logger.error(
                     "ToolAdapter not initialized before calling _init_mcp_components."
@@ -242,6 +261,8 @@ class ServiceContext:
         await self._init_mcp_components(
             self.character_config.agent_config.agent_settings.basic_memory_agent.use_mcpp,
             self.character_config.agent_config.agent_settings.basic_memory_agent.mcp_enabled_servers,
+            self.character_config.agent_config.agent_settings.basic_memory_agent.file_operations_unrestricted,
+            self.character_config.agent_config.agent_settings.basic_memory_agent.file_operations_output_folder,
         )
 
         logger.debug(f"Loaded service context with cache: {character_config}")
@@ -294,6 +315,8 @@ class ServiceContext:
         await self._init_mcp_components(
             config.character_config.agent_config.agent_settings.basic_memory_agent.use_mcpp,
             config.character_config.agent_config.agent_settings.basic_memory_agent.mcp_enabled_servers,
+            config.character_config.agent_config.agent_settings.basic_memory_agent.file_operations_unrestricted,
+            config.character_config.agent_config.agent_settings.basic_memory_agent.file_operations_output_folder,
         )
 
         # init agent from character config

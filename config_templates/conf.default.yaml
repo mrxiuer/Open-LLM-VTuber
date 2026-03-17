@@ -23,7 +23,11 @@ system_config:
     # Prompt to enhance the LLM's ability to output speakable text
     # speakable_prompt: 'speakable_prompt'
     # Additional guidance for LLM on how to use tools
-    # tool_guidance_prompt: 'tool_guidance_prompt' 
+    # tool_guidance_prompt: 'tool_guidance_prompt'
+    # File operation guidance - tells AI how to safely use file operation tools
+    file_operation_guidance: 'file_operation_guidance'
+    # Web operation guidance - tells AI how to use search and browsing tools
+    web_operation_guidance: 'web_operation_guidance' 
 
 # configuration for the default character
 character_config:
@@ -68,6 +72,10 @@ character_config:
         # 'Plus' means that it has the ability to call tools by using OpenAI API.
         use_mcpp: True
         mcp_enabled_servers: ["time", "ddg-search"] # Enabled MCP servers
+        # File operations configuration
+        file_operations_unrestricted: true
+        # Output folder path (relative to working directory)
+        file_operations_output_folder: "output"
 
       letta_agent:
         host: 'localhost' # Host address

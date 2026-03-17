@@ -4,6 +4,7 @@ import shutil
 import json
 
 from pathlib import Path
+from datetime import timedelta
 from typing import Dict, Optional, Union, Any
 from loguru import logger
 
@@ -37,6 +38,7 @@ class ServerRegistry:
         self.npx_available = self._detect_runtime("npx")
         self.uvx_available = self._detect_runtime("uvx")
         self.node_available = self._detect_runtime("node")
+        self.python_available = self._detect_runtime("python")
 
         self.load_servers()
 
@@ -47,7 +49,8 @@ class ServerRegistry:
 
     def load_servers(self) -> None:
         """Load servers from the config file."""
-        servers_config: Dict[str, Dict[str, Any]] = self.config.get("mcp_servers", {})
+        # Support both "mcp_servers" (underscore) and "mcpServers" (camelCase) formats
+        servers_config: Dict[str, Dict[str, Any]] = self.config.get("mcp_servers", {}) or self.config.get("mcpServers", {})
         if servers_config == {}:
             logger.warning("MCPSR: No servers found in the config file.")
             return
@@ -80,13 +83,25 @@ class ServerRegistry:
                     )
                     continue
 
+            elif command == "python":
+                if not self.python_available:
+                    logger.warning(
+                        f"MCPSR: python is not available. Cannot load server '{server_name}'."
+                    )
+                    continue
+
+            # Convert timeout to timedelta if it's an integer (seconds)
+            timeout_val = server_details.get("timeout", None)
+            if timeout_val is not None and isinstance(timeout_val, int):
+                timeout_val = timedelta(seconds=timeout_val)
+            
             self.servers[server_name] = MCPServer(
                 name=server_name,
                 command=command,
                 args=server_details["args"],
                 env=server_details.get("env", None),
                 cwd=server_details.get("cwd", None),
-                timeout=server_details.get("timeout", None),
+                timeout=timeout_val,
             )
             logger.debug(f"MCPSR: Loaded server: '{server_name}'.")
 
@@ -101,3 +116,25 @@ class ServerRegistry:
     def get_server(self, server_name: str) -> Optional[MCPServer]:
         """Get the server by name."""
         return self.servers.get(server_name, None)
+
+    def update_server_env(self, server_name: str, env_updates: Dict[str, str]) -> bool:
+        """Update environment variables for a specific server.
+        
+        Args:
+            server_name: Name of the server to update.
+            env_updates: Dictionary of environment variables to update/add.
+            
+        Returns:
+            True if successful, False if server not found.
+        """
+        server = self.servers.get(server_name)
+        if server is None:
+            logger.warning(f"MCPSR: Server '{server_name}' not found. Cannot update env.")
+            return False
+        
+        # Merge existing env with new env
+        if server.env is None:
+            server.env = {}
+        server.env.update(env_updates)
+        logger.info(f"MCPSR: Updated env for server '{server_name}': {env_updates}")
+        return True

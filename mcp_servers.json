@@ -1,5 +1,5 @@
 {
-    "mcp_servers": {
+    "mcpServers": {
       "time": {
         "command": "uvx",
         "args": ["mcp-server-time", "--local-timezone=Asia/Shanghai"]
@@ -7,6 +7,27 @@
       "ddg-search": {
         "command": "uvx",
         "args": ["duckduckgo-mcp-server"]
+      },
+      "file-operations": {
+        "command": "python",
+        "args": ["-m", "mcp_tools.file_server"],
+        "env": {
+          "ALLOWED_WORKING_DIR": ".",
+          "ALLOW_ALL_DIRECTORIES": "true",
+          "OUTPUT_FOLDER": "output"
+        },
+        "timeout": 30
+      },
+      "playwright": {
+        "command": "npx",
+        "timeout": 60,
+        "args": [
+          "-y",
+          "@playwright/mcp@latest",
+          "--allow-unrestricted-file-access",
+          "--browser=msedge",
+          "--headless"
+        ]
       }
     }
 }

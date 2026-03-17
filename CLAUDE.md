@@ -86,6 +86,13 @@ The project uses a factory pattern for all AI engines:
 - JSON detection and parameter extraction
 - Integration with various MCP servers for extended functionality
 
+### Custom MCP Tools
+
+**Custom MCP Tools** (`mcp_tools/`):
+- `file_server.py` - File operations (read, write, delete, search)
+- `web_server.py` - Web search and browsing capabilities
+- Configured in `mcp_servers.json` and enabled in `conf.yaml`
+
 ## Key Development Patterns
 
 ### Error Handling

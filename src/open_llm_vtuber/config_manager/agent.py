@@ -33,6 +33,8 @@ class BasicMemoryAgentConfig(I18nMixin, BaseModel):
     segment_method: Literal["regex", "pysbd"] = Field("pysbd", alias="segment_method")
     use_mcpp: Optional[bool] = Field(False, alias="use_mcpp")
     mcp_enabled_servers: Optional[List[str]] = Field([], alias="mcp_enabled_servers")
+    file_operations_unrestricted: Optional[bool] = Field(False, alias="file_operations_unrestricted")
+    file_operations_output_folder: Optional[str] = Field("output", alias="file_operations_output_folder")
 
     DESCRIPTIONS: ClassVar[Dict[str, Description]] = {
         "llm_provider": Description(
@@ -54,6 +56,14 @@ class BasicMemoryAgentConfig(I18nMixin, BaseModel):
         "mcp_enabled_servers": Description(
             en="List of MCP servers to enable for the agent",
             zh="为智能体启用 MCP 服务器列表",
+        ),
+        "file_operations_unrestricted": Description(
+            en="Whether to allow file operations to access all directories (default: False, only current working directory)",
+            zh="是否允许文件操作访问所有目录（默认：False，仅当前工作目录）",
+        ),
+        "file_operations_output_folder": Description(
+            en="Output folder for file operations (relative to working directory)",
+            zh="文件操作的输出文件夹（相对于工作目录）",
         ),
     }
 
