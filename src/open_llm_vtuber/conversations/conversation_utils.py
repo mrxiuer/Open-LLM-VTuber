@@ -1,19 +1,20 @@
 import asyncio
-import re
-from typing import Optional, Union, Any, List, Dict
-import numpy as np
 import json
+import re
+from typing import Any, Dict, List, Optional, Union
+
+import numpy as np
 from loguru import logger
 
-from ..message_handler import message_handler
-from .types import WebSocketSend, BroadcastContext
-from .tts_manager import TTSTaskManager
-from ..agent.output_types import SentenceOutput, AudioOutput
-from ..agent.input_types import BatchInput, TextData, ImageData, TextSource, ImageSource
+from ..agent.input_types import BatchInput, ImageData, ImageSource, TextData, TextSource
+from ..agent.output_types import AudioOutput, SentenceOutput
 from ..asr.asr_interface import ASRInterface
 from ..live2d_model import Live2dModel
+from ..message_handler import message_handler
 from ..tts.tts_interface import TTSInterface
 from ..utils.stream_audio import prepare_audio_payload
+from .tts_manager import TTSTaskManager
+from .types import BroadcastContext, WebSocketSend
 
 
 # Convert class methods to standalone functions

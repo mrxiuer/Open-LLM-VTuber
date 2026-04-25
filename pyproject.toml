@@ -62,7 +62,10 @@ cudatoolkit = ">=11.0,<12"
 
 [tool.ruff]
 target-version = "py310"
+line-length = 100
 
 [tool.ruff.lint]
+# Ignore E501 (line too long) for docstrings and comments
+ignore = ["E501"]
 # Ignore E402 (module level import not at top of file) for the run_bilibili_live.py script
-per-file-ignores = { "scripts/run_bilibili_live.py" = ["E402"] }
+per-file-ignores = {"scripts/run_bilibili_live.py" = ["E402"]}

@@ -1,7 +1,9 @@
 # config_manager/tts.py
-from pydantic import ValidationInfo, Field, model_validator
-from typing import Literal, Optional, Dict, ClassVar
-from .i18n import I18nMixin, Description
+from typing import ClassVar, Dict, Literal, Optional
+
+from pydantic import Field, ValidationInfo, model_validator
+
+from .i18n import Description, I18nMixin
 
 CartesiaLanguages = Literal[
     "en",

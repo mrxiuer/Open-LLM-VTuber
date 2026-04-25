@@ -1,8 +1,10 @@
 import os
 from typing import Optional
-from TTS.api import TTS
-from loguru import logger
+
 import torch
+from loguru import logger
+from TTS.api import TTS
+
 from .tts_interface import TTSInterface
 
 

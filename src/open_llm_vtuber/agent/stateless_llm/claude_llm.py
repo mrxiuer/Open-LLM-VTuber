@@ -4,10 +4,10 @@ for language generation.
 """
 
 import json
-from typing import AsyncIterator, List, Dict, Any
+from typing import Any, AsyncIterator, Dict, List
 
+from anthropic import NOT_GIVEN, AsyncAnthropic
 from loguru import logger
-from anthropic import AsyncAnthropic, NOT_GIVEN
 
 from .stateless_llm_interface import StatelessLLMInterface
 

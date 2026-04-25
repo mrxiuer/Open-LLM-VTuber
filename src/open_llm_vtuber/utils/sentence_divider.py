@@ -1,10 +1,11 @@
 import re
-from typing import List, Tuple, AsyncIterator, Optional, Union, Dict, Any
-import pysbd
-from loguru import logger
-from langdetect import detect
-from enum import Enum
 from dataclasses import dataclass
+from enum import Enum
+from typing import Any, AsyncIterator, Dict, List, Optional, Tuple, Union
+
+import pysbd
+from langdetect import detect
+from loguru import logger
 
 # Constants for additional checks
 COMMAS = [

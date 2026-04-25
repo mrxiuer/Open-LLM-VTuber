@@ -1,41 +1,40 @@
-import os
 import json
+import os
 from typing import Callable
-from loguru import logger
+
 from fastapi import WebSocket
+from loguru import logger
 
 from prompts import prompt_loader
-from .live2d_model import Live2dModel
-from .asr.asr_interface import ASRInterface
-from .tts.tts_interface import TTSInterface
-from .vad.vad_interface import VADInterface
-from .agent.agents.agent_interface import AgentInterface
-from .translate.translate_interface import TranslateInterface
 
-from .mcpp.server_registry import ServerRegistry
-from .mcpp.tool_manager import ToolManager
-from .mcpp.mcp_client import MCPClient
-from .mcpp.tool_executor import ToolExecutor
-from .mcpp.tool_adapter import ToolAdapter
-
-from .asr.asr_factory import ASRFactory
-from .tts.tts_factory import TTSFactory
-from .vad.vad_factory import VADFactory
 from .agent.agent_factory import AgentFactory
-from .translate.translate_factory import TranslateFactory
-
+from .agent.agents.agent_interface import AgentInterface
+from .asr.asr_factory import ASRFactory
+from .asr.asr_interface import ASRInterface
 from .config_manager import (
-    Config,
     AgentConfig,
-    CharacterConfig,
-    SystemConfig,
     ASRConfig,
+    CharacterConfig,
+    Config,
+    SystemConfig,
+    TranslatorConfig,
     TTSConfig,
     VADConfig,
-    TranslatorConfig,
     read_yaml,
     validate_config,
 )
+from .live2d_model import Live2dModel
+from .mcpp.mcp_client import MCPClient
+from .mcpp.server_registry import ServerRegistry
+from .mcpp.tool_adapter import ToolAdapter
+from .mcpp.tool_executor import ToolExecutor
+from .mcpp.tool_manager import ToolManager
+from .translate.translate_factory import TranslateFactory
+from .translate.translate_interface import TranslateInterface
+from .tts.tts_factory import TTSFactory
+from .tts.tts_interface import TTSInterface
+from .vad.vad_factory import VADFactory
+from .vad.vad_interface import VADInterface
 
 
 class ServiceContext:
@@ -125,8 +124,12 @@ class ServiceContext:
                     "file-operations",
                     {
                         "ALLOWED_WORKING_DIR": working_dir,
-                        "ALLOW_ALL_DIRECTORIES": str(file_operations_unrestricted).lower(),
-                        "OUTPUT_FOLDER": os.path.join(working_dir, file_operations_output_folder),
+                        "ALLOW_ALL_DIRECTORIES": str(
+                            file_operations_unrestricted
+                        ).lower(),
+                        "OUTPUT_FOLDER": os.path.join(
+                            working_dir, file_operations_output_folder
+                        ),
                     },
                 )
 

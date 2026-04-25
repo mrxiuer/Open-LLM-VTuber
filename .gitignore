@@ -1,78 +1,84 @@
-# ignore the user configuration file
-conf.yaml
-
-# ignore non-default background images
-/backgrounds/*
-!/backgrounds/README.md
-
-# ignore non-default live2d models
-/live2d-models/*
-!/live2d-models/mao_pro
-!/live2d-models/shizuku
-
-# ignore non-default character configs
-/characters/*
-!/characters/README.md
-# but all of the defaults are already tracked, so no need to un-ignore them
-
-# ignore avatars
-avatars/*
-
-# macOS system files
-.DS_Store
-
-# Python files
+```
+# Python
 __pycache__/
-*.pyc
-lab.py
-.idea
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
-# Virtual environment
-.venv
-.conda
-conda
+# Virtual environments
+venv/
+ENV/
+env.bak/
+.venv/
+env/
 
-# Sensitive data
-.env
-api_keys.py
-src/open_llm_vtuber/llm/user_credentials.json
-
-# Database files
-memory.db
-memory.db.bk
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
 
 # Logs
-server.log
-logs/*
+*.log
 
-# Cache and models
-cache/*
-src/open_llm_vtuber/tts/asset
-src/open_llm_vtuber/tts/config
-src/open_llm_vtuber/asr/models*
-!src/open_llm_vtuber/asr/models/silero_vad.onnx
-asset
-models/*
-!models/piper_voice
-models/piper_voice/*
+# Environment variables
+.env
+.env.local
+*.env.*
 
+# Coverage reports
+.coverage
+htmlcov/
+.coverage.*
 
-# Legacy and specific directories
-legacy/
-chat_history/
-knowledge_base/
-submodules/MeloTTS
-openapi_assistants.json
-openapi_memgpt.json
+# Testing
+.pytest_cache/
+.mypy_cache/
 
-# memory log
-mem.json
-conf.yaml.backup
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
-*.exe
+# System
+.DS_Store
+Thumbs.db
 
-tmp/
-private/
-mcp_servers.json
-
-.vscode/
+# Temporary files
+*.tmp
+*.temp
+*~
+```

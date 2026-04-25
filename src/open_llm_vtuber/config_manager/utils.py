@@ -1,12 +1,13 @@
 # config_manager/utils.py
-import yaml
-from pathlib import Path
-from typing import Union, Dict, Any, TypeVar
-from pydantic import BaseModel, ValidationError
 import os
 import re
+from pathlib import Path
+from typing import Any, Dict, TypeVar, Union
+
 import chardet
+import yaml
 from loguru import logger
+from pydantic import BaseModel, ValidationError
 
 from .main import Config
 

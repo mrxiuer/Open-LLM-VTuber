@@ -1,9 +1,10 @@
 import os
-import requests
 import tarfile
 from pathlib import Path
-from tqdm import tqdm
+
+import requests
 from loguru import logger
+from tqdm import tqdm
 
 
 def get_github_asset_url(owner, repo, release_tag, filename_without_ext):

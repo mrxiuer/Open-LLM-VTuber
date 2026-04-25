@@ -1,6 +1,7 @@
 # config_manager/i18n.py
-from typing import Dict, ClassVar
-from pydantic import BaseModel, Field, ConfigDict
+from typing import ClassVar, Dict
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class MultiLingualString(BaseModel):

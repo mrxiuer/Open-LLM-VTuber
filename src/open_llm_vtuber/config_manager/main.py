@@ -1,11 +1,12 @@
 # config_manager/main.py
-from pydantic import BaseModel, Field
-from typing import Dict, ClassVar
+from typing import ClassVar, Dict
 
-from .system import SystemConfig
+from pydantic import BaseModel, Field
+
 from .character import CharacterConfig
+from .i18n import Description, I18nMixin
 from .live import LiveConfig
-from .i18n import I18nMixin, Description
+from .system import SystemConfig
 
 
 class Config(I18nMixin, BaseModel):

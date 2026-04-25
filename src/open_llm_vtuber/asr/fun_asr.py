@@ -1,12 +1,14 @@
 import io
 import os
 import re
-import torch
+from typing import Optional
+
 import numpy as np
 import soundfile as sf
+import torch
 from funasr import AutoModel
+
 from .asr_interface import ASRInterface
-from typing import Optional
 
 # Try to import modelscope for local cache detection
 try:

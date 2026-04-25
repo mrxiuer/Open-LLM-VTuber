@@ -1,7 +1,9 @@
 # config_manager/translate.py
-from typing import Literal, Optional, Dict, ClassVar
-from pydantic import ValidationInfo, Field, model_validator
-from .i18n import I18nMixin, Description
+from typing import ClassVar, Dict, Literal, Optional
+
+from pydantic import Field, ValidationInfo, model_validator
+
+from .i18n import Description, I18nMixin
 
 # --- Sub-models for specific Translator providers ---
 

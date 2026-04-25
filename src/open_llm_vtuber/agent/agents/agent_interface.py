@@ -1,9 +1,10 @@
 from abc import ABC, abstractmethod
 from typing import AsyncIterator
+
 from loguru import logger
 
-from ..output_types import BaseOutput
 from ..input_types import BaseInput
+from ..output_types import BaseOutput
 
 
 class AgentInterface(ABC):

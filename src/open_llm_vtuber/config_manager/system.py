@@ -1,7 +1,9 @@
 # config_manager/system.py
+from typing import ClassVar, Dict
+
 from pydantic import Field, model_validator
-from typing import Dict, ClassVar
-from .i18n import I18nMixin, Description
+
+from .i18n import Description, I18nMixin
 
 
 class SystemConfig(I18nMixin):

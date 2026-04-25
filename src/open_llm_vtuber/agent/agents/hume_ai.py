@@ -1,15 +1,16 @@
 import asyncio
 import base64
-from typing import AsyncIterator, Optional
 import json
+from pathlib import Path
+from typing import AsyncIterator, Optional
+
 import websockets
 from loguru import logger
-from pathlib import Path
 
-from .agent_interface import AgentInterface
-from ..output_types import AudioOutput, Actions, DisplayText
-from ..input_types import BatchInput
 from ...chat_history_manager import get_metadata, update_metadate
+from ..input_types import BatchInput
+from ..output_types import Actions, AudioOutput, DisplayText
+from .agent_interface import AgentInterface
 
 
 class HumeAIAgent(AgentInterface):

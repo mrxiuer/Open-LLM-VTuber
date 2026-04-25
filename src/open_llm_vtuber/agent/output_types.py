@@ -1,6 +1,6 @@
-from dataclasses import dataclass, asdict
-from typing import List, Optional
 from abc import ABC, abstractmethod
+from dataclasses import asdict, dataclass
+from typing import List, Optional
 
 
 @dataclass

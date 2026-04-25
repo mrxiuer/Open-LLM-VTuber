@@ -1,5 +1,5 @@
 import abc
-from typing import AsyncIterator, List, Dict, Any
+from typing import Any, AsyncIterator, Dict, List
 
 
 class StatelessLLMInterface(metaclass=abc.ABCMeta):

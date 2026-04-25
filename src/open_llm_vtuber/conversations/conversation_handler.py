@@ -1,19 +1,20 @@
 import asyncio
 import json
-from typing import Dict, Optional, Callable
+from typing import Callable, Dict, Optional
 
 import numpy as np
 from fastapi import WebSocket
 from loguru import logger
 
+from prompts import prompt_loader
+
 from ..chat_group import ChatGroupManager
 from ..chat_history_manager import store_message
 from ..service_context import ServiceContext
+from .conversation_utils import EMOJI_LIST
 from .group_conversation import process_group_conversation
 from .single_conversation import process_single_conversation
-from .conversation_utils import EMOJI_LIST
 from .types import GroupConversationState
-from prompts import prompt_loader
 
 
 async def handle_conversation_trigger(

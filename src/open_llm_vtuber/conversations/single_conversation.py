@@ -1,25 +1,25 @@
-from typing import Union, List, Dict, Any, Optional
 import asyncio
 import json
-from loguru import logger
-import numpy as np
+from typing import Any, Dict, List, Optional, Union
 
-from .conversation_utils import (
-    create_batch_input,
-    process_agent_output,
-    send_conversation_start_signals,
-    process_user_input,
-    finalize_conversation_turn,
-    cleanup_conversation,
-    EMOJI_LIST,
-)
-from .types import WebSocketSend
-from .tts_manager import TTSTaskManager
-from ..chat_history_manager import store_message
-from ..service_context import ServiceContext
+import numpy as np
+from loguru import logger
 
 # Import necessary types from agent outputs
-from ..agent.output_types import SentenceOutput, AudioOutput
+from ..agent.output_types import AudioOutput, SentenceOutput
+from ..chat_history_manager import store_message
+from ..service_context import ServiceContext
+from .conversation_utils import (
+    EMOJI_LIST,
+    cleanup_conversation,
+    create_batch_input,
+    finalize_conversation_turn,
+    process_agent_output,
+    process_user_input,
+    send_conversation_start_signals,
+)
+from .tts_manager import TTSTaskManager
+from .types import WebSocketSend
 
 
 async def process_single_conversation(

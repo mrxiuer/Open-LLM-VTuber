@@ -3,9 +3,11 @@ This module contains the pydantic model for the configurations of
 different types of agents.
 """
 
+from typing import ClassVar, Dict, List, Literal, Optional
+
 from pydantic import BaseModel, Field
-from typing import Dict, ClassVar, Optional, Literal, List
-from .i18n import I18nMixin, Description
+
+from .i18n import Description, I18nMixin
 from .stateless_llm import StatelessLLMConfigs
 
 # ======== Configurations for different Agents ========
@@ -33,8 +35,12 @@ class BasicMemoryAgentConfig(I18nMixin, BaseModel):
     segment_method: Literal["regex", "pysbd"] = Field("pysbd", alias="segment_method")
     use_mcpp: Optional[bool] = Field(False, alias="use_mcpp")
     mcp_enabled_servers: Optional[List[str]] = Field([], alias="mcp_enabled_servers")
-    file_operations_unrestricted: Optional[bool] = Field(False, alias="file_operations_unrestricted")
-    file_operations_output_folder: Optional[str] = Field("output", alias="file_operations_output_folder")
+    file_operations_unrestricted: Optional[bool] = Field(
+        False, alias="file_operations_unrestricted"
+    )
+    file_operations_output_folder: Optional[str] = Field(
+        "output", alias="file_operations_output_folder"
+    )
 
     DESCRIPTIONS: ClassVar[Dict[str, Description]] = {
         "llm_provider": Description(
